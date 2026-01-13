@@ -631,6 +631,108 @@
         .modal-buttons button {
             flex: 1;
         }
+
+        /* 分页样式 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 25px 0;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 14px;
+            border: 1px solid #d3d3d3;
+            border-radius: 6px;
+            background: white;
+            color: #202124;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            min-width: 40px;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            border-color: #667eea;
+            color: #667eea;
+            background: #f0f2ff;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .pagination button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        .pagination .page-info {
+            padding: 8px 14px;
+            color: #5f6368;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .pagination .page-jump {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 10px;
+        }
+
+        .pagination .page-jump input {
+            width: 60px;
+            padding: 6px 8px;
+            border: 1px solid #d3d3d3;
+            border-radius: 6px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .pagination .page-jump input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .pagination .page-jump button {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* 页脚样式 */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footer a:hover {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-divider {
+            display: inline-block;
+            margin: 0 12px;
+            opacity: 0.5;
+        }
     </style>
 </head>
 <body>
@@ -727,7 +829,16 @@
                         <tbody id="reviewsTableBody">
                         </tbody>
                     </table>
+                    <div class="pagination" id="pagination"></div>
                 </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <div>©2021-2026 xiangmiao Co., Ltd.</div>
+            <div style="margin-top: 5px;">
+                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2025014093号</a>
             </div>
         </div>
     </div>
@@ -760,6 +871,8 @@
 
     <script>
         let currentReviews = [];
+        let currentPage = 1;
+        const itemsPerPage = 100;
 
         // 上传区域交互
         const uploadArea = document.getElementById('uploadArea');
@@ -877,6 +990,7 @@
                     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     currentFilter = btn.dataset.filter;
+                    currentPage = 1; // 切换筛选时重置到第一页
                     renderReviewsTable(reviews);
                 });
             });
@@ -897,16 +1011,29 @@
             // 按星级从低到高排序
             filteredReviews = filteredReviews.sort((a, b) => a.rating - b.rating);
 
+            // 计算总页数
+            const totalPages = Math.ceil(filteredReviews.length / itemsPerPage);
+            
+            // 确保当前页不超出范围
+            if (currentPage > totalPages) {
+                currentPage = totalPages > 0 ? totalPages : 1;
+            }
+
+            // 计算当前页的数据范围
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, filteredReviews.length);
+            const pageReviews = filteredReviews.slice(startIndex, endIndex);
+
             // 更新信息
             const infoText = currentFilter === 'all' 
-                ? `显示全部 ${filteredReviews.length} 条评论（按星级从低到高排序）`
-                : `显示 ${currentFilter}星评论，共 ${filteredReviews.length} 条`;
+                ? `显示全部 ${filteredReviews.length} 条评论（按星级从低到高排序）| 第 ${currentPage}/${totalPages} 页`
+                : `显示 ${currentFilter}星评论，共 ${filteredReviews.length} 条 | 第 ${currentPage}/${totalPages} 页`;
             document.getElementById('reviewsInfoText').textContent = infoText;
             document.getElementById('reviewCountDisplay').textContent = `(${filteredReviews.length}条)`;
 
             // 生成表格行
             const tbody = document.getElementById('reviewsTableBody');
-            tbody.innerHTML = filteredReviews.map((review, index) => `
+            tbody.innerHTML = pageReviews.map((review, index) => `
                 <tr>
                     <td>
                         <div class="rating-stars">${'⭐'.repeat(review.rating)}</div>
@@ -920,6 +1047,88 @@
                     </td>
                 </tr>
             `).join('');
+
+            // 渲染分页控件
+            renderPagination(totalPages, filteredReviews.length);
+        }
+
+        function renderPagination(totalPages, totalItems) {
+            const paginationEl = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                paginationEl.innerHTML = '';
+                return;
+            }
+
+            let pagesHtml = '';
+            
+            // 上一页按钮
+            pagesHtml += `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>◀ 上一页</button>`;
+            
+            // 首页
+            if (currentPage > 3) {
+                pagesHtml += `<button onclick="goToPage(1)">1</button>`;
+                if (currentPage > 4) {
+                    pagesHtml += `<span class="page-info">...</span>`;
+                }
+            }
+            
+            // 当前页附近的页码
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(totalPages, currentPage + 2);
+            
+            for (let i = startPage; i <= endPage; i++) {
+                pagesHtml += `<button onclick="goToPage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+            }
+            
+            // 末页
+            if (currentPage < totalPages - 2) {
+                if (currentPage < totalPages - 3) {
+                    pagesHtml += `<span class="page-info">...</span>`;
+                }
+                pagesHtml += `<button onclick="goToPage(${totalPages})">${totalPages}</button>`;
+            }
+            
+            // 下一页按钮
+            pagesHtml += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>下一页 ▶</button>`;
+            
+            // 显示当前位置信息
+            const startItem = (currentPage - 1) * itemsPerPage + 1;
+            const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+            pagesHtml += `<span class="page-info">显示 ${startItem}-${endItem} / ${totalItems}</span>`;
+            
+            // 跳转到指定页
+            pagesHtml += `
+                <div class="page-jump">
+                    <span style="color: #5f6368; font-size: 13px;">跳转到</span>
+                    <input type="number" id="pageJumpInput" min="1" max="${totalPages}" value="${currentPage}" />
+                    <button onclick="jumpToPage()">GO</button>
+                </div>
+            `;
+            
+            paginationEl.innerHTML = pagesHtml;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderReviewsTable(allReviews);
+            // 滚动到表格顶部
+            document.getElementById('reviewsTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function jumpToPage() {
+            const input = document.getElementById('pageJumpInput');
+            const page = parseInt(input.value);
+            const totalPages = Math.ceil(
+                (currentFilter === 'all' ? allReviews : allReviews.filter(r => r.rating === parseInt(currentFilter))).length 
+                / itemsPerPage
+            );
+            
+            if (page >= 1 && page <= totalPages) {
+                goToPage(page);
+            } else {
+                alert(`请输入1到${totalPages}之间的页码`);
+            }
         }
 
         // AI分析
