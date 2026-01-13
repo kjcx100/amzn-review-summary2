@@ -13,15 +13,62 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
             min-height: 100vh;
             padding: 20px;
             color: #202124;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(96, 165, 250, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.03) 2px, rgba(255, 255, 255, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 255, 255, 0.03) 2px, rgba(255, 255, 255, 0.03) 4px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 评论详情全宽容器 - 突破container限制 */
+        .full-width-wrapper {
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            width: 100vw;
+            padding: 0 40px;
+            box-sizing: border-box;
+            z-index: 1;
         }
 
         .header {
@@ -195,19 +242,60 @@
         }
 
         .reviews-detail-section {
-            margin-top: 40px;
-            padding-top: 40px;
-            border-top: 2px solid #e8eaed;
+            max-width: calc(100vw - 80px);
+            margin: 40px auto 0;
+            padding: 70px 60px;
+            background: linear-gradient(to bottom, #fafbfc 0%, #ffffff 100%);
+            border-radius: 16px;
+            box-shadow: 0 -8px 32px rgba(102, 126, 234, 0.12);
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px) scale(0.98);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .reviews-detail-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .reviews-detail-section.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
         .reviews-detail-section h3 {
-            margin: 30px 0 15px 0;
+            margin: 0 0 40px 0;
             color: #202124;
-            font-weight: 600;
-            font-size: 1.15em;
+            font-weight: 700;
+            font-size: 2em;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .reviews-detail-section {
+                padding: 40px 20px;
+            }
+            
+            .full-width-wrapper {
+                padding: 0 15px;
+            }
         }
 
         .stats-grid {
@@ -218,33 +306,43 @@
         }
 
         .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px 20px;
-            border-radius: 12px;
+            background: white;
+            border: 1px solid #e8eaed;
+            padding: 24px 20px;
+            border-radius: 10px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: all 0.3s ease;
             cursor: default;
+            position: relative;
         }
 
         .stat-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+            box-shadow: 0 2px 12px rgba(102, 126, 234, 0.08);
         }
 
         .stat-card h3 {
-            font-size: 2.2em;
-            margin-bottom: 8px;
+            font-size: 2.5em;
+            margin-bottom: 6px;
             font-weight: 700;
-            letter-spacing: -0.5px;
+            color: #667eea;
+            letter-spacing: -1px;
         }
 
         .stat-card p {
-            opacity: 0.95;
             font-weight: 500;
-            font-size: 0.95em;
-            letter-spacing: 0.2px;
+            font-size: 0.85em;
+            color: #5f6368;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .stat-card.empty h3 {
+            color: #d3d3d3;
+        }
+
+        .stat-card.empty p {
+            color: #d3d3d3;
         }
 
         .reviews-table-container {
@@ -254,12 +352,14 @@
             overflow: hidden;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
             border: 1px solid #e8eaed;
+            max-width: 100%;
         }
 
         .reviews-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 14px;
+            font-size: 19px;
+            table-layout: fixed;
         }
 
         .reviews-table thead {
@@ -269,26 +369,28 @@
             position: sticky;
             top: 0;
             z-index: 10;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
         }
 
         .reviews-table thead th {
-            padding: 18px;
+            padding: 26px 32px;
             text-align: left;
             font-weight: 600;
             letter-spacing: 0.5px;
+            font-size: 18px;
         }
 
         .reviews-table thead th:nth-child(1) {
-            width: 80px;
+            width: 100px;
             text-align: center;
         }
 
         .reviews-table thead th:nth-child(2) {
-            width: 40%;
+            width: 45%;
         }
 
         .reviews-table thead th:nth-child(3) {
-            width: 40%;
+            width: 45%;
         }
 
         .reviews-table tbody tr {
@@ -306,16 +408,17 @@
         }
 
         .reviews-table td {
-            padding: 16px 18px;
+            padding: 30px 34px;
             color: #202124;
-            line-height: 1.6;
+            line-height: 2;
             word-wrap: break-word;
-            max-width: 500px;
+            word-break: break-word;
+            vertical-align: top;
         }
 
         .reviews-table td:nth-child(1) {
             text-align: center;
-            font-size: 18px;
+            font-size: 26px;
         }
 
         .review-row-index {
@@ -338,92 +441,128 @@
             display: inline-block;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
+            padding: 8px 18px;
+            border-radius: 22px;
+            font-size: 15px;
             font-weight: 600;
-            margin-top: 6px;
+            margin-top: 8px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
         }
 
         .review-content-cell {
             color: #202124;
             font-weight: 500;
+            font-size: 19px;
+            line-height: 2.15;
         }
 
         .review-translation-cell {
             color: #5f6368;
-            font-style: italic;
-            padding-top: 8px;
+            font-style: normal;
+            padding-top: 18px;
             border-top: 1px solid #e8eaed;
-            margin-top: 8px;
+            margin-top: 18px;
+            font-size: 18.5px;
+            line-height: 2.1;
         }
 
         .reviews-filter-bar {
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 30px;
             padding: 0 0 20px 0;
             flex-wrap: wrap;
             align-items: center;
         }
 
         .filter-btn {
-            padding: 8px 16px;
-            border: 1px solid #d3d3d3;
-            border-radius: 20px;
+            padding: 13px 26px;
+            border: 2px solid #e0e0e0;
+            border-radius: 26px;
             background: white;
             color: #202124;
             cursor: pointer;
             font-weight: 500;
-            font-size: 13px;
-            transition: all 0.3s ease;
+            font-size: 17px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .filter-btn:hover {
             border-color: #667eea;
             color: #667eea;
             background: #f0f2ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
         }
 
         .filter-btn.active {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border-color: transparent;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
         }
+
+
 
         .reviews-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 18px;
-            background: #f8f9fa;
-            border-bottom: 1px solid #e8eaed;
-            font-size: 13px;
+            padding: 24px 34px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f5f7fa 100%);
+            border-bottom: 2px solid #e8eaed;
+            font-size: 17px;
             color: #5f6368;
+            font-weight: 600;
         }
 
         .analysis-section {
-            margin-top: 50px;
-            padding-top: 50px;
-            border-top: 2px solid #e8eaed;
+            max-width: calc(100vw - 80px);
+            margin: 40px auto;
+            padding: 70px 60px;
+            background: linear-gradient(to bottom, #fafbfc 0%, #ffffff 100%);
+            border-radius: 16px;
+            box-shadow: 0 -8px 32px rgba(102, 126, 234, 0.12);
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px) scale(0.98);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .analysis-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .analysis-section.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
         .analysis-section h2 {
-            margin-bottom: 30px;
+            margin: 0 0 40px 0;
             color: #202124;
-            font-weight: 600;
-            font-size: 1.4em;
+            font-weight: 700;
+            font-size: 2em;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
+            letter-spacing: -0.5px;
         }
 
         .analysis-card {
             background: linear-gradient(135deg, #f5f7fa 0%, #ede7f6 100%);
             border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 24px;
-            border-left: 4px solid #667eea;
+            padding: 35px;
+            margin-bottom: 28px;
+            border-left: 5px solid #667eea;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
             transition: all 0.3s ease;
         }
@@ -435,23 +574,24 @@
 
         .analysis-card h3 {
             color: #667eea;
-            margin-bottom: 18px;
-            font-size: 1.3em;
-            font-weight: 600;
+            margin-bottom: 24px;
+            font-size: 1.8em;
+            font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
         }
 
         .analysis-content {
             background: white;
-            padding: 24px;
+            padding: 32px;
             border-radius: 10px;
-            line-height: 1.8;
+            line-height: 2.2;
             white-space: pre-wrap;
             color: #202124;
             word-break: break-word;
             border: 1px solid #e8eaed;
+            font-size: 18px;
         }
 
         .loading {
@@ -643,22 +783,24 @@
         }
 
         .pagination button {
-            padding: 8px 14px;
-            border: 1px solid #d3d3d3;
-            border-radius: 6px;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
             background: white;
             color: #202124;
             cursor: pointer;
             font-weight: 500;
-            font-size: 13px;
-            transition: all 0.3s ease;
-            min-width: 40px;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            min-width: 48px;
         }
 
         .pagination button:hover:not(:disabled) {
             border-color: #667eea;
             color: #667eea;
             background: #f0f2ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.15);
         }
 
         .pagination button:disabled {
@@ -674,9 +816,9 @@
         }
 
         .pagination .page-info {
-            padding: 8px 14px;
+            padding: 12px 20px;
             color: #5f6368;
-            font-size: 13px;
+            font-size: 16px;
             font-weight: 500;
         }
 
@@ -769,16 +911,44 @@
             </div>
 
             <!-- 评论展示区域 -->
-            <div class="reviews-section" id="reviewsSection" style="display: none;">
+            <div class="reviews-section" id="reviewsSection">
                 <h2>📊 评论数据概览</h2>
-                <div class="stats-grid" id="statsGrid"></div>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card empty">
+                        <h3>-</h3>
+                        <p>总评论数</p>
+                    </div>
+                    <div class="stat-card empty">
+                        <h3>-</h3>
+                        <p>5星好评</p>
+                    </div>
+                    <div class="stat-card empty">
+                        <h3>-</h3>
+                        <p>4星评价</p>
+                    </div>
+                    <div class="stat-card empty">
+                        <h3>-</h3>
+                        <p>3星评价</p>
+                    </div>
+                    <div class="stat-card empty">
+                        <h3>-</h3>
+                        <p>2星差评</p>
+                    </div>
+                    <div class="stat-card empty">
+                        <h3>-</h3>
+                        <p>1星差评</p>
+                    </div>
+                </div>
                 
                 <div style="margin: 20px 0;">
-                    <button class="btn btn-secondary" id="analyzeBtn">🤖 开始AI分析</button>
+                    <button class="btn btn-secondary" id="analyzeBtn" disabled>🤖 开始AI分析</button>
+                    <span style="color: #999; font-size: 13px; margin-left: 10px;">请先上传文件</span>
                 </div>
             </div>
+        </div>
 
-            <!-- AI分析结果区域 -->
+        <!-- AI分析结果区域（独立全宽显示） -->
+        <div class="full-width-wrapper">
             <div class="analysis-section" id="analysisSection" style="display: none;">
                 <h2>🤖 AI智能分析结果</h2>
                 
@@ -797,14 +967,16 @@
                     <div class="analysis-content" id="painPoints">正在分析...</div>
                 </div>
             </div>
+        </div>
 
-            <!-- 评论详情区域 -->
+        <!-- 评论详情区域（独立全宽显示） -->
+        <div class="full-width-wrapper">
             <div class="reviews-detail-section" id="reviewsDetailSection" style="display: none;">
-                <h3 style="margin: 30px 0 15px 0; display: flex; align-items: center; gap: 10px;">
+                <h3 style="display: flex; align-items: center; gap: 12px;">
                     <span>📋 评论详情</span>
-                    <span style="font-size: 12px; color: #999; font-weight: normal;" id="reviewCountDisplay"></span>
+                    <span style="font-size: 13px; color: #999; font-weight: normal;" id="reviewCountDisplay"></span>
                 </h3>
-                
+            
                 <div class="reviews-filter-bar" id="filterBar">
                     <button class="filter-btn active" data-filter="all">全部评论</button>
                     <button class="filter-btn" data-filter="5">⭐⭐⭐⭐⭐ 5星</button>
@@ -943,8 +1115,6 @@
 
         function displayReviews(reviews) {
             allReviews = reviews;
-            document.getElementById('reviewsSection').style.display = 'block';
-            document.getElementById('reviewsDetailSection').style.display = 'block';
 
             // 统计数据
             const stats = {
@@ -964,25 +1134,37 @@
                 </div>
                 <div class="stat-card">
                     <h3>${stats.five_star}</h3>
-                    <p>⭐⭐⭐⭐⭐</p>
+                    <p>5星好评</p>
                 </div>
                 <div class="stat-card">
                     <h3>${stats.four_star}</h3>
-                    <p>⭐⭐⭐⭐</p>
+                    <p>4星评价</p>
                 </div>
                 <div class="stat-card">
                     <h3>${stats.three_star}</h3>
-                    <p>⭐⭐⭐</p>
+                    <p>3星评价</p>
                 </div>
                 <div class="stat-card">
                     <h3>${stats.two_star}</h3>
-                    <p>⭐⭐</p>
+                    <p>2星差评</p>
                 </div>
                 <div class="stat-card">
                     <h3>${stats.one_star}</h3>
-                    <p>⭐</p>
+                    <p>1星差评</p>
                 </div>
             `;
+            
+            // 启用分析按钮并隐藏提示
+            document.getElementById('analyzeBtn').disabled = false;
+            const hintSpan = document.querySelector('#reviewsSection .btn-secondary + span');
+            if (hintSpan) hintSpan.style.display = 'none';
+
+            // 显示评论详情区域并添加动画
+            const detailSection = document.getElementById('reviewsDetailSection');
+            detailSection.style.display = 'block';
+            setTimeout(() => {
+                detailSection.classList.add('active');
+            }, 50);
 
             // 设置过滤按钮事件
             document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1138,7 +1320,14 @@
                 return;
             }
 
-            document.getElementById('analysisSection').style.display = 'block';
+            const analysisSection = document.getElementById('analysisSection');
+            analysisSection.style.display = 'block';
+            
+            // 延迟添加active类以触发动画
+            setTimeout(() => {
+                analysisSection.classList.add('active');
+            }, 50);
+            
             showLoading(true);
 
             try {
