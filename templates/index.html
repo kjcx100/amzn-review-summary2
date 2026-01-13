@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>亚马逊评论分析系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #202124;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            font-size: 1.15em;
+            opacity: 0.95;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 16px;
+            padding: 45px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .upload-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .upload-section h2 {
+            margin-bottom: 20px;
+            color: #202124;
+            font-weight: 600;
+            font-size: 1.3em;
+        }
+
+        .upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 50px 40px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0ebff 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+        }
+
+        .upload-area.dragover {
+            background: linear-gradient(135deg, #e8ebff 0%, #ddd5ff 100%);
+            border-color: #764ba2;
+            border-width: 2px;
+        }
+
+        .upload-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .upload-area p {
+            margin: 8px 0;
+            color: #202124;
+            font-size: 1em;
+        }
+
+        .upload-area p:first-of-type {
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .upload-area p:last-of-type {
+            color: #5f6368;
+            font-size: 0.9em;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin: 10px 5px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 24px rgba(245, 87, 108, 0.35);
+        }
+
+        .reviews-section {
+            margin-top: 40px;
+        }
+
+        .reviews-section h2 {
+            margin-bottom: 25px;
+            color: #202124;
+            font-weight: 600;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reviews-section h3 {
+            margin: 30px 0 15px 0;
+            color: #202124;
+            font-weight: 600;
+            font-size: 1.15em;
+        }
+
+        .reviews-detail-section {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 2px solid #e8eaed;
+        }
+
+        .reviews-detail-section h3 {
+            margin: 30px 0 15px 0;
+            color: #202124;
+            font-weight: 600;
+            font-size: 1.15em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: default;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .stat-card p {
+            opacity: 0.95;
+            font-weight: 500;
+            font-size: 0.95em;
+            letter-spacing: 0.2px;
+        }
+
+        .reviews-table-container {
+            margin-top: 30px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e8eaed;
+        }
+
+        .reviews-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .reviews-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .reviews-table thead th {
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .reviews-table thead th:nth-child(1) {
+            width: 80px;
+            text-align: center;
+        }
+
+        .reviews-table thead th:nth-child(2) {
+            width: 40%;
+        }
+
+        .reviews-table thead th:nth-child(3) {
+            width: 40%;
+        }
+
+        .reviews-table tbody tr {
+            border-bottom: 1px solid #e8eaed;
+            transition: all 0.2s ease;
+        }
+
+        .reviews-table tbody tr:hover {
+            background-color: #f8f9fa;
+            box-shadow: inset 0 0 8px rgba(102, 126, 234, 0.05);
+        }
+
+        .reviews-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .reviews-table td {
+            padding: 16px 18px;
+            color: #202124;
+            line-height: 1.6;
+            word-wrap: break-word;
+            max-width: 500px;
+        }
+
+        .reviews-table td:nth-child(1) {
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .review-row-index {
+            color: #999;
+            font-size: 12px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .rating-stars {
+            font-size: 16px;
+            color: #ffc107;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .rating-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .review-content-cell {
+            color: #202124;
+            font-weight: 500;
+        }
+
+        .review-translation-cell {
+            color: #5f6368;
+            font-style: italic;
+            padding-top: 8px;
+            border-top: 1px solid #e8eaed;
+            margin-top: 8px;
+        }
+
+        .reviews-filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 0 0 20px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #d3d3d3;
+            border-radius: 20px;
+            background: white;
+            color: #202124;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+            background: #f0f2ff;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .reviews-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 18px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e8eaed;
+            font-size: 13px;
+            color: #5f6368;
+        }
+
+        .analysis-section {
+            margin-top: 50px;
+            padding-top: 50px;
+            border-top: 2px solid #e8eaed;
+        }
+
+        .analysis-section h2 {
+            margin-bottom: 30px;
+            color: #202124;
+            font-weight: 600;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analysis-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #ede7f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 24px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .analysis-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .analysis-card h3 {
+            color: #667eea;
+            margin-bottom: 18px;
+            font-size: 1.3em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .analysis-content {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            color: #202124;
+            word-break: break-word;
+            border: 1px solid #e8eaed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+            padding: 16px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+            border-left: 4px solid #f44336;
+            font-weight: 500;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .success-message {
+            background: #efe;
+            border: 1px solid #cfc;
+            color: #3c3;
+            padding: 16px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+            border-left: 4px solid #4caf50;
+            font-weight: 500;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .config-link {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 14px 24px;
+            border-radius: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            cursor: pointer;
+            color: #667eea;
+            font-weight: 600;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: none;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .config-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-content h2 {
+            margin-bottom: 24px;
+            color: #202124;
+            font-weight: 600;
+            font-size: 1.3em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #202124;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d3d3d3;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            color: #202124;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛍️ 亚马逊评论分析系统</h1>
+            <p>上传Excel评论数据，智能分析产品优势与痛点</p>
+        </div>
+
+        <div class="main-content">
+            <!-- 上传区域 -->
+            <div class="upload-section">
+                <h2>📁 上传Excel文件</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📤</div>
+                    <p>点击或拖拽Excel文件到此处</p>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        支持 .xlsx 和 .xls 格式<br>
+                        请确保Excel包含：星级、内容、翻译 等列
+                    </p>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls" style="display: none;">
+                </div>
+                <div style="margin-top: 20px;">
+                    <button class="btn" id="uploadBtn" disabled>上传并分析</button>
+                </div>
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+            </div>
+
+            <!-- 加载动画 -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>正在处理数据...</p>
+            </div>
+
+            <!-- 评论展示区域 -->
+            <div class="reviews-section" id="reviewsSection" style="display: none;">
+                <h2>📊 评论数据概览</h2>
+                <div class="stats-grid" id="statsGrid"></div>
+                
+                <div style="margin: 20px 0;">
+                    <button class="btn btn-secondary" id="analyzeBtn">🤖 开始AI分析</button>
+                </div>
+            </div>
+
+            <!-- AI分析结果区域 -->
+            <div class="analysis-section" id="analysisSection" style="display: none;">
+                <h2>🤖 AI智能分析结果</h2>
+                
+                <div class="analysis-card">
+                    <h3>⭐ 5星好评主要内容</h3>
+                    <div class="analysis-content" id="fiveStarSummary">正在分析...</div>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>⚠️ 1-2星差评主要内容</h3>
+                    <div class="analysis-content" id="lowStarSummary">正在分析...</div>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>🎯 产品痛点与改进建议</h3>
+                    <div class="analysis-content" id="painPoints">正在分析...</div>
+                </div>
+            </div>
+
+            <!-- 评论详情区域 -->
+            <div class="reviews-detail-section" id="reviewsDetailSection" style="display: none;">
+                <h3 style="margin: 30px 0 15px 0; display: flex; align-items: center; gap: 10px;">
+                    <span>📋 评论详情</span>
+                    <span style="font-size: 12px; color: #999; font-weight: normal;" id="reviewCountDisplay"></span>
+                </h3>
+                
+                <div class="reviews-filter-bar" id="filterBar">
+                    <button class="filter-btn active" data-filter="all">全部评论</button>
+                    <button class="filter-btn" data-filter="5">⭐⭐⭐⭐⭐ 5星</button>
+                    <button class="filter-btn" data-filter="4">⭐⭐⭐⭐ 4星</button>
+                    <button class="filter-btn" data-filter="3">⭐⭐⭐ 3星</button>
+                    <button class="filter-btn" data-filter="2">⭐⭐ 2星</button>
+                    <button class="filter-btn" data-filter="1">⭐ 1星</button>
+                </div>
+
+                <div class="reviews-table-container">
+                    <div class="reviews-info">
+                        <span id="reviewsInfoText">显示评论</span>
+                    </div>
+                    <table class="reviews-table" id="reviewsTable">
+                        <thead>
+                            <tr>
+                                <th>星级</th>
+                                <th>评论内容（原文）</th>
+                                <th>评论翻译</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API配置浮动按钮 -->
+    <div class="config-link" onclick="openConfigModal()">⚙️ API配置</div>
+
+    <!-- API配置模态框 -->
+    <div class="modal" id="configModal">
+        <div class="modal-content">
+            <h2>⚙️ AI API配置</h2>
+            <div class="form-group">
+                <label>API地址:</label>
+                <input type="text" id="apiUrl" placeholder="https://api.openai.com/v1/chat/completions">
+            </div>
+            <div class="form-group">
+                <label>API密钥:</label>
+                <input type="password" id="apiKey" placeholder="your-api-key">
+            </div>
+            <div class="form-group">
+                <label>模型:</label>
+                <input type="text" id="apiModel" placeholder="gpt-3.5-turbo">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn" onclick="saveConfig()">保存</button>
+                <button class="btn btn-secondary" onclick="closeConfigModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentReviews = [];
+
+        // 上传区域交互
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                uploadBtn.disabled = false;
+            }
+        });
+
+        fileInput.addEventListener('change', () => {
+            uploadBtn.disabled = fileInput.files.length === 0;
+        });
+
+        // 上传文件
+        uploadBtn.addEventListener('click', async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            showLoading(true);
+            hideMessage();
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentReviews = result.data;
+                    showSuccess(`成功处理 ${result.total_reviews} 条评论`);
+                    displayReviews(result.data);
+                } else {
+                    showError(result.error || '上传失败');
+                }
+            } catch (error) {
+                showError('上传时发生错误: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        // 显示评论数据
+        let currentFilter = 'all';
+        let allReviews = [];
+
+        function displayReviews(reviews) {
+            allReviews = reviews;
+            document.getElementById('reviewsSection').style.display = 'block';
+            document.getElementById('reviewsDetailSection').style.display = 'block';
+
+            // 统计数据
+            const stats = {
+                total: reviews.length,
+                five_star: reviews.filter(r => r.rating === 5).length,
+                four_star: reviews.filter(r => r.rating === 4).length,
+                three_star: reviews.filter(r => r.rating === 3).length,
+                two_star: reviews.filter(r => r.rating === 2).length,
+                one_star: reviews.filter(r => r.rating === 1).length
+            };
+
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <h3>${stats.total}</h3>
+                    <p>总评论数</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${stats.five_star}</h3>
+                    <p>⭐⭐⭐⭐⭐</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${stats.four_star}</h3>
+                    <p>⭐⭐⭐⭐</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${stats.three_star}</h3>
+                    <p>⭐⭐⭐</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${stats.two_star}</h3>
+                    <p>⭐⭐</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${stats.one_star}</h3>
+                    <p>⭐</p>
+                </div>
+            `;
+
+            // 设置过滤按钮事件
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderReviewsTable(reviews);
+                });
+            });
+
+            // 初始化表格显示
+            renderReviewsTable(reviews);
+
+            // 滚动到评论区域
+            document.getElementById('reviewsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderReviewsTable(reviews) {
+            // 根据过滤条件过滤评论
+            let filteredReviews = currentFilter === 'all' 
+                ? reviews 
+                : reviews.filter(r => r.rating === parseInt(currentFilter));
+
+            // 按星级从低到高排序
+            filteredReviews = filteredReviews.sort((a, b) => a.rating - b.rating);
+
+            // 更新信息
+            const infoText = currentFilter === 'all' 
+                ? `显示全部 ${filteredReviews.length} 条评论（按星级从低到高排序）`
+                : `显示 ${currentFilter}星评论，共 ${filteredReviews.length} 条`;
+            document.getElementById('reviewsInfoText').textContent = infoText;
+            document.getElementById('reviewCountDisplay').textContent = `(${filteredReviews.length}条)`;
+
+            // 生成表格行
+            const tbody = document.getElementById('reviewsTableBody');
+            tbody.innerHTML = filteredReviews.map((review, index) => `
+                <tr>
+                    <td>
+                        <div class="rating-stars">${'⭐'.repeat(review.rating)}</div>
+                        <div class="rating-badge">${review.rating}星</div>
+                    </td>
+                    <td>
+                        <div class="review-content-cell">${escapeHtml(review.content || '(无内容)')}</div>
+                    </td>
+                    <td>
+                        ${review.translation ? `<div class="review-translation-cell">${escapeHtml(review.translation)}</div>` : '<span style="color: #ccc;">-</span>'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // AI分析
+        document.getElementById('analyzeBtn').addEventListener('click', async () => {
+            if (currentReviews.length === 0) {
+                showError('没有可分析的数据');
+                return;
+            }
+
+            document.getElementById('analysisSection').style.display = 'block';
+            showLoading(true);
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ reviews: currentReviews })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('fiveStarSummary').textContent = result.five_star_summary;
+                    document.getElementById('lowStarSummary').textContent = result.low_star_summary;
+                    document.getElementById('painPoints').textContent = result.pain_points;
+                    
+                    // 滚动到分析结果
+                    document.getElementById('analysisSection').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showError(result.error || 'AI分析失败');
+                }
+            } catch (error) {
+                showError('分析时发生错误: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        // API配置
+        function openConfigModal() {
+            fetch('/config')
+                .then(response => response.json())
+                .then(config => {
+                    document.getElementById('apiUrl').value = config.api_url;
+                    document.getElementById('apiKey').value = config.api_key;
+                    document.getElementById('apiModel').value = config.model;
+                    document.getElementById('configModal').classList.add('active');
+                });
+        }
+
+        function closeConfigModal() {
+            document.getElementById('configModal').classList.remove('active');
+        }
+
+        function saveConfig() {
+            const config = {
+                api_url: document.getElementById('apiUrl').value,
+                api_key: document.getElementById('apiKey').value,
+                model: document.getElementById('apiModel').value
+            };
+
+            fetch('/config', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(config)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    alert('配置已保存');
+                    closeConfigModal();
+                }
+            });
+        }
+
+        // 点击模态框外部关闭
+        document.getElementById('configModal').addEventListener('click', (e) => {
+            if (e.target.id === 'configModal') {
+                closeConfigModal();
+            }
+        });
+
+        // 工具函数
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('active', show);
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.classList.add('active');
+        }
+
+        function showSuccess(message) {
+            const successEl = document.getElementById('successMessage');
+            successEl.textContent = message;
+            successEl.classList.add('active');
+        }
+
+        function hideMessage() {
+            document.getElementById('errorMessage').classList.remove('active');
+            document.getElementById('successMessage').classList.remove('active');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
