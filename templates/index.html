@@ -13,7 +13,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 48%, #0b1120 100%);
             min-height: 100vh;
             padding: 20px;
             color: #202124;
@@ -29,9 +29,9 @@
             width: 100%;
             height: 100%;
             background-image: 
-                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(96, 165, 250, 0.2) 0%, transparent 50%);
+                radial-gradient(circle at 15% 25%, rgba(45, 212, 191, 0.14) 0%, transparent 52%),
+                radial-gradient(circle at 78% 78%, rgba(14, 165, 233, 0.16) 0%, transparent 48%),
+                radial-gradient(circle at 48% 10%, rgba(249, 115, 22, 0.08) 0%, transparent 38%);
             pointer-events: none;
             z-index: 0;
         }
@@ -74,7 +74,7 @@
         .header {
             text-align: center;
             color: white;
-            margin-bottom: 40px;
+            margin-bottom: 32px;
             animation: slideDown 0.6s ease-out;
         }
 
@@ -90,25 +90,26 @@
         }
 
         .header h1 {
-            font-size: 2.8em;
-            margin-bottom: 12px;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            font-size: 2.55em;
+            margin-bottom: 10px;
+            text-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
             font-weight: 700;
-            letter-spacing: -1px;
+            letter-spacing: -0.7px;
         }
 
         .header p {
-            font-size: 1.15em;
-            opacity: 0.95;
+            font-size: 1.02em;
+            opacity: 0.9;
             font-weight: 400;
             letter-spacing: 0.3px;
         }
 
         .main-content {
-            background: white;
-            border-radius: 16px;
-            padding: 45px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            background: linear-gradient(180deg, #fbfdff 0%, #f7fafe 100%);
+            border-radius: 18px;
+            padding: 34px;
+            box-shadow: 0 18px 44px rgba(2, 6, 23, 0.24);
+            border: 1px solid rgba(148, 163, 184, 0.25);
             animation: slideUp 0.6s ease-out;
         }
 
@@ -124,82 +125,158 @@
         }
 
         .upload-section {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            border-radius: 16px;
-            padding: 40px;
-            margin-bottom: 40px;
-            text-align: center;
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #dbe3ee;
+            border-radius: 14px;
+            padding: 22px;
+            max-width: 760px;
+            margin: 0 auto 34px;
+            text-align: left;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
         }
 
         .upload-section h2 {
-            margin-bottom: 20px;
-            color: #202124;
+            margin-bottom: 14px;
+            color: #0f172a;
             font-weight: 600;
-            font-size: 1.3em;
+            font-size: 1.05em;
+            letter-spacing: 0.2px;
         }
 
         .upload-area {
-            border: 2px dashed #667eea;
+            border: 1.5px dashed #64748b;
             border-radius: 12px;
-            padding: 50px 40px;
-            background: white;
+            padding: 20px 18px;
+            min-height: 120px;
+            background: #ffffff;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: all 0.25s ease;
             position: relative;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .upload-area.empty {
+            border-color: #94a3b8;
+            background: linear-gradient(120deg, #ffffff 0%, #f8fafc 100%);
+        }
+
+        .upload-area.has-file {
+            border-style: solid;
+            border-color: #0f766e;
+            background: linear-gradient(120deg, #f0fdfa 0%, #ecfeff 100%);
+            box-shadow: 0 6px 18px rgba(15, 118, 110, 0.16);
         }
 
         .upload-area:hover {
-            border-color: #764ba2;
-            background: linear-gradient(135deg, #f8f9ff 0%, #f0ebff 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+            border-color: #0f766e;
+            background: linear-gradient(120deg, #f8fcff 0%, #f1f9ff 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(15, 118, 110, 0.12);
         }
 
         .upload-area.dragover {
-            background: linear-gradient(135deg, #e8ebff 0%, #ddd5ff 100%);
-            border-color: #764ba2;
+            background: linear-gradient(120deg, #ecfeff 0%, #e6f4ff 100%);
+            border-color: #0f766e;
             border-width: 2px;
         }
 
         .upload-icon {
-            font-size: 3.5em;
-            margin-bottom: 15px;
-            display: block;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.22);
+        }
+
+        .upload-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: #ffffff;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .upload-copy {
+            flex: 1;
         }
 
         .upload-area p {
-            margin: 8px 0;
-            color: #202124;
-            font-size: 1em;
+            margin: 3px 0;
+            color: #1e293b;
+            font-size: 0.93em;
         }
 
         .upload-area p:first-of-type {
             font-weight: 600;
-            font-size: 1.05em;
+            font-size: 0.95em;
         }
 
         .upload-area p:last-of-type {
-            color: #5f6368;
-            font-size: 0.9em;
+            color: #64748b;
+            font-size: 0.84em;
+        }
+
+        .upload-meta {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .upload-tag {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #dbe3ee;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 12px;
+            color: #475569;
+            background: #f8fafc;
+        }
+
+        .upload-file-name {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #0369a1;
+            font-weight: 500;
+            min-height: 20px;
+        }
+
+        .upload-state {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .upload-area.has-file .upload-state {
+            color: #0f766e;
         }
 
         .btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
             color: white;
             border: none;
-            padding: 12px 32px;
-            font-size: 15px;
+            padding: 11px 24px;
+            font-size: 14px;
             font-weight: 600;
             border-radius: 8px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            margin: 10px 5px;
+            transition: all 0.25s ease;
+            margin: 8px 5px;
             letter-spacing: 0.3px;
         }
 
         .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(3, 105, 161, 0.28);
         }
 
         .btn:active {
@@ -213,22 +290,22 @@
         }
 
         .btn-secondary {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
         }
 
         .btn-secondary:hover {
-            box-shadow: 0 8px 24px rgba(245, 87, 108, 0.35);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
         }
 
         .reviews-section {
-            margin-top: 40px;
+            margin-top: 26px;
         }
 
         .reviews-section h2 {
             margin-bottom: 25px;
-            color: #202124;
+            color: #0f172a;
             font-weight: 600;
-            font-size: 1.4em;
+            font-size: 1.2em;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -289,6 +366,25 @@
 
         /* 响应式调整 */
         @media (max-width: 768px) {
+            .main-content {
+                padding: 18px;
+            }
+
+            .upload-section {
+                padding: 16px;
+                margin-bottom: 24px;
+            }
+
+            .upload-area {
+                padding: 14px;
+                min-height: auto;
+                align-items: flex-start;
+            }
+
+            .upload-meta {
+                gap: 6px;
+            }
+
             .reviews-detail-section {
                 padding: 40px 20px;
             }
@@ -303,6 +399,68 @@
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 16px;
             margin-bottom: 30px;
+        }
+
+        .rating-chart-card {
+            background: #ffffff;
+            border: 1px solid #e5edf6;
+            border-radius: 12px;
+            padding: 16px 16px 10px;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+            margin-bottom: 20px;
+        }
+
+        .rating-chart-card h3 {
+            margin: 0 0 14px;
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .rating-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 44px 1fr 56px;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-label {
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .chart-track {
+            position: relative;
+            height: 12px;
+            border-radius: 999px;
+            background: #eef2f7;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #0f766e 0%, #0284c7 100%);
+            transition: width 0.35s ease;
+            min-width: 2px;
+        }
+
+        .chart-value {
+            text-align: right;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
         }
 
         .stat-card {
@@ -358,12 +516,12 @@
         .reviews-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 19px;
+            font-size: 17px;
             table-layout: fixed;
         }
 
         .reviews-table thead {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             color: white;
             font-weight: 600;
             position: sticky;
@@ -377,7 +535,7 @@
             text-align: left;
             font-weight: 600;
             letter-spacing: 0.5px;
-            font-size: 18px;
+            font-size: 16px;
         }
 
         .reviews-table thead th:nth-child(1) {
@@ -418,7 +576,7 @@
 
         .reviews-table td:nth-child(1) {
             text-align: center;
-            font-size: 26px;
+            font-size: 23px;
         }
 
         .review-row-index {
@@ -452,8 +610,8 @@
         .review-content-cell {
             color: #202124;
             font-weight: 500;
-            font-size: 19px;
-            line-height: 2.15;
+            font-size: 17px;
+            line-height: 2;
         }
 
         .review-translation-cell {
@@ -462,8 +620,8 @@
             padding-top: 18px;
             border-top: 1px solid #e8eaed;
             margin-top: 18px;
-            font-size: 18.5px;
-            line-height: 2.1;
+            font-size: 16.5px;
+            line-height: 1.95;
         }
 
         .reviews-filter-bar {
@@ -574,8 +732,8 @@
 
         .analysis-card h3 {
             color: #667eea;
-            margin-bottom: 24px;
-            font-size: 1.8em;
+            margin-bottom: 22px;
+            font-size: 1.5em;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -584,14 +742,14 @@
 
         .analysis-content {
             background: white;
-            padding: 32px;
+            padding: 30px;
             border-radius: 10px;
-            line-height: 2.2;
+            line-height: 2;
             white-space: pre-wrap;
             color: #202124;
             word-break: break-word;
             border: 1px solid #e8eaed;
-            font-size: 18px;
+            font-size: 16px;
         }
 
         .loading {
@@ -673,7 +831,7 @@
             border-radius: 30px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.15);
             cursor: pointer;
-            color: #667eea;
+            color: #0f766e;
             font-weight: 600;
             z-index: 1000;
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -684,7 +842,7 @@
 
         .config-link:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 12px 32px rgba(3, 105, 161, 0.24);
         }
 
         .modal {
@@ -880,24 +1038,36 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🛍️ 亚马逊评论分析系统</h1>
+            <h1>亚马逊评论分析系统</h1>
             <p>上传Excel评论数据，智能分析产品优势与痛点</p>
         </div>
 
         <div class="main-content">
             <!-- 上传区域 -->
             <div class="upload-section">
-                <h2>📁 上传Excel文件</h2>
-                <div class="upload-area" id="uploadArea">
-                    <div class="upload-icon">📤</div>
-                    <p>点击或拖拽Excel文件到此处</p>
-                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
-                        支持 .xlsx 和 .xls 格式<br>
-                        请确保Excel包含：星级、内容、翻译 等列
-                    </p>
+                <h2>上传数据文件</h2>
+                <div class="upload-area empty" id="uploadArea" role="button" tabindex="0" aria-label="上传Excel文件区域">
+                    <div class="upload-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 16V4"></path>
+                            <path d="M7.5 8.5L12 4l4.5 4.5"></path>
+                            <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                        </svg>
+                    </div>
+                    <div class="upload-copy">
+                        <p>点击或拖拽 Excel 文件到这里</p>
+                        <p>支持 .xlsx / .xls，建议包含 星级、内容、翻译 三列</p>
+                        <div class="upload-meta">
+                            <span class="upload-tag">批量导入</span>
+                            <span class="upload-tag">自动解析</span>
+                            <span class="upload-tag">AI 分析</span>
+                        </div>
+                        <p class="upload-state" id="uploadState">当前状态：未选择文件</p>
+                        <div class="upload-file-name" id="fileName"></div>
+                    </div>
                     <input type="file" id="fileInput" accept=".xlsx,.xls" style="display: none;">
                 </div>
-                <div style="margin-top: 20px;">
+                <div style="margin-top: 12px; text-align: right;">
                     <button class="btn" id="uploadBtn" disabled>上传并分析</button>
                 </div>
                 <div class="error-message" id="errorMessage"></div>
@@ -912,7 +1082,7 @@
 
             <!-- 评论展示区域 -->
             <div class="reviews-section" id="reviewsSection">
-                <h2>📊 评论数据概览</h2>
+                <h2>评论数据概览</h2>
                 <div class="stats-grid" id="statsGrid">
                     <div class="stat-card empty">
                         <h3>-</h3>
@@ -939,9 +1109,20 @@
                         <p>1星差评</p>
                     </div>
                 </div>
+
+                <div class="rating-chart-card">
+                    <h3>星级分布柱状图</h3>
+                    <div class="rating-chart" id="ratingChart">
+                        <div class="chart-row"><span class="chart-label">5星</span><div class="chart-track"><div class="chart-bar" style="width: 0%;"></div></div><span class="chart-value">0</span></div>
+                        <div class="chart-row"><span class="chart-label">4星</span><div class="chart-track"><div class="chart-bar" style="width: 0%;"></div></div><span class="chart-value">0</span></div>
+                        <div class="chart-row"><span class="chart-label">3星</span><div class="chart-track"><div class="chart-bar" style="width: 0%;"></div></div><span class="chart-value">0</span></div>
+                        <div class="chart-row"><span class="chart-label">2星</span><div class="chart-track"><div class="chart-bar" style="width: 0%;"></div></div><span class="chart-value">0</span></div>
+                        <div class="chart-row"><span class="chart-label">1星</span><div class="chart-track"><div class="chart-bar" style="width: 0%;"></div></div><span class="chart-value">0</span></div>
+                    </div>
+                </div>
                 
                 <div style="margin: 20px 0;">
-                    <button class="btn btn-secondary" id="analyzeBtn" disabled>🤖 开始AI分析</button>
+                    <button class="btn btn-secondary" id="analyzeBtn" disabled>开始 AI 分析</button>
                     <span style="color: #999; font-size: 13px; margin-left: 10px;">请先上传文件</span>
                 </div>
             </div>
@@ -950,20 +1131,20 @@
         <!-- AI分析结果区域（独立全宽显示） -->
         <div class="full-width-wrapper">
             <div class="analysis-section" id="analysisSection" style="display: none;">
-                <h2>🤖 AI智能分析结果</h2>
+                <h2>AI 智能分析结果</h2>
                 
                 <div class="analysis-card">
-                    <h3>⭐ 5星好评主要内容</h3>
+                    <h3>5 星好评主要内容</h3>
                     <div class="analysis-content" id="fiveStarSummary">正在分析...</div>
                 </div>
 
                 <div class="analysis-card">
-                    <h3>⚠️ 1-2星差评主要内容</h3>
+                    <h3>1-2 星差评主要内容</h3>
                     <div class="analysis-content" id="lowStarSummary">正在分析...</div>
                 </div>
 
                 <div class="analysis-card">
-                    <h3>🎯 产品痛点与改进建议</h3>
+                    <h3>产品痛点与改进建议</h3>
                     <div class="analysis-content" id="painPoints">正在分析...</div>
                 </div>
             </div>
@@ -973,7 +1154,7 @@
         <div class="full-width-wrapper">
             <div class="reviews-detail-section" id="reviewsDetailSection" style="display: none;">
                 <h3 style="display: flex; align-items: center; gap: 12px;">
-                    <span>📋 评论详情</span>
+                    <span>评论详情</span>
                     <span style="font-size: 13px; color: #999; font-weight: normal;" id="reviewCountDisplay"></span>
                 </h3>
             
@@ -1008,7 +1189,7 @@
 
         <!-- 页脚 -->
         <div class="footer">
-            <div>©2021-2026 xiangmiao Co., Ltd.</div>
+            <div>©2021-2026 xianglong Co., Ltd.</div>
             <div style="margin-top: 5px;">
                 <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2025014093号</a>
             </div>
@@ -1016,12 +1197,12 @@
     </div>
 
     <!-- API配置浮动按钮 -->
-    <div class="config-link" onclick="openConfigModal()">⚙️ API配置</div>
+    <div class="config-link" onclick="openConfigModal()">API 配置</div>
 
     <!-- API配置模态框 -->
     <div class="modal" id="configModal">
         <div class="modal-content">
-            <h2>⚙️ AI API配置</h2>
+            <h2>AI API 配置</h2>
             <div class="form-group">
                 <label>API地址:</label>
                 <input type="text" id="apiUrl" placeholder="https://api.openai.com/v1/chat/completions">
@@ -1046,12 +1227,57 @@
         let currentPage = 1;
         const itemsPerPage = 100;
 
+        const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:5000' : '';
+
+        function buildApiUrl(path) {
+            if (path.startsWith('http://') || path.startsWith('https://')) {
+                return path;
+            }
+            return `${API_BASE}${path}`;
+        }
+
+        async function requestJson(path, options = {}) {
+            const url = buildApiUrl(path);
+            let response;
+
+            try {
+                response = await fetch(url, options);
+            } catch (error) {
+                throw new Error(
+                    `无法连接到后端服务（${url}）。请确认后端已启动并可访问。` +
+                    ' 本地运行请执行: python app.py，然后访问 http://localhost:5000'
+                );
+            }
+
+            let result;
+            try {
+                result = await response.json();
+            } catch (error) {
+                throw new Error(`接口返回了非JSON响应（${response.status}）。`);
+            }
+
+            if (!response.ok) {
+                throw new Error(result.error || `请求失败（HTTP ${response.status}）`);
+            }
+
+            return result;
+        }
+
         // 上传区域交互
         const uploadArea = document.getElementById('uploadArea');
         const fileInput = document.getElementById('fileInput');
         const uploadBtn = document.getElementById('uploadBtn');
+        const fileNameEl = document.getElementById('fileName');
+        const uploadStateEl = document.getElementById('uploadState');
 
         uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInput.click();
+            }
+        });
 
         uploadArea.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -1068,13 +1294,28 @@
             const files = e.dataTransfer.files;
             if (files.length > 0) {
                 fileInput.files = files;
-                uploadBtn.disabled = false;
+                updateUploadState(files[0]);
             }
         });
 
         fileInput.addEventListener('change', () => {
-            uploadBtn.disabled = fileInput.files.length === 0;
+            updateUploadState(fileInput.files.length ? fileInput.files[0] : null);
         });
+
+        function updateUploadState(file) {
+            const hasFile = !!file;
+            uploadBtn.disabled = !hasFile;
+            uploadArea.classList.toggle('has-file', hasFile);
+            uploadArea.classList.toggle('empty', !hasFile);
+
+            if (hasFile) {
+                fileNameEl.textContent = `已选择：${file.name}`;
+                uploadStateEl.textContent = '当前状态：已选择文件，可上传分析';
+            } else {
+                fileNameEl.textContent = '';
+                uploadStateEl.textContent = '当前状态：未选择文件';
+            }
+        }
 
         // 上传文件
         uploadBtn.addEventListener('click', async () => {
@@ -1088,12 +1329,10 @@
             hideMessage();
 
             try {
-                const response = await fetch('/upload', {
+                const result = await requestJson('/upload', {
                     method: 'POST',
                     body: formData
                 });
-
-                const result = await response.json();
 
                 if (result.success) {
                     currentReviews = result.data;
@@ -1153,6 +1392,8 @@
                     <p>1星差评</p>
                 </div>
             `;
+
+            renderRatingChart(stats);
             
             // 启用分析按钮并隐藏提示
             document.getElementById('analyzeBtn').disabled = false;
@@ -1182,6 +1423,32 @@
 
             // 滚动到评论区域
             document.getElementById('reviewsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderRatingChart(stats) {
+            const ratingChart = document.getElementById('ratingChart');
+            const items = [
+                { label: '5星', value: stats.five_star },
+                { label: '4星', value: stats.four_star },
+                { label: '3星', value: stats.three_star },
+                { label: '2星', value: stats.two_star },
+                { label: '1星', value: stats.one_star }
+            ];
+
+            const maxValue = Math.max(...items.map(item => item.value), 1);
+
+            ratingChart.innerHTML = items.map(item => {
+                const width = Math.max((item.value / maxValue) * 100, item.value > 0 ? 2 : 0);
+                return `
+                    <div class="chart-row">
+                        <span class="chart-label">${item.label}</span>
+                        <div class="chart-track">
+                            <div class="chart-bar" style="width: ${width}%;"></div>
+                        </div>
+                        <span class="chart-value">${item.value}</span>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderReviewsTable(reviews) {
@@ -1331,15 +1598,13 @@
             showLoading(true);
 
             try {
-                const response = await fetch('/analyze', {
+                const result = await requestJson('/analyze', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({ reviews: currentReviews })
                 });
-
-                const result = await response.json();
 
                 if (result.success) {
                     document.getElementById('fiveStarSummary').textContent = result.five_star_summary;
@@ -1360,13 +1625,15 @@
 
         // API配置
         function openConfigModal() {
-            fetch('/config')
-                .then(response => response.json())
+            requestJson('/config')
                 .then(config => {
                     document.getElementById('apiUrl').value = config.api_url;
                     document.getElementById('apiKey').value = config.api_key;
                     document.getElementById('apiModel').value = config.model;
                     document.getElementById('configModal').classList.add('active');
+                })
+                .catch(error => {
+                    showError('读取配置失败: ' + error.message);
                 });
         }
 
@@ -1381,19 +1648,23 @@
                 model: document.getElementById('apiModel').value
             };
 
-            fetch('/config', {
+            requestJson('/config', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(config)
             })
-            .then(response => response.json())
             .then(result => {
                 if (result.success) {
                     alert('配置已保存');
                     closeConfigModal();
+                } else {
+                    showError(result.message || '配置保存失败');
                 }
+            })
+            .catch(error => {
+                showError('配置保存失败: ' + error.message);
             });
         }
 
